@@ -1,0 +1,65 @@
+ui_print("Checking device...");
+(getprop("ro.product.device") == "a24" ||
+ getprop("ro.product.device") == "a15" ||
+ getprop("ro.product.device") == "a16" ||
+ getprop("ro.product.device") == "m2s" ||
+  abort("E3001: This package is only for Galaxy A24, Galaxy A15 or Galaxy A16."));
+ui_print(" ");
+ui_print("****************************************");
+ui_print("LemonUI Miracle v3.1 for Galaxy A24, Galaxy A15 and Galaxy A16");
+ui_print("Ported by LofiA15 @Telegram");
+ui_print("****************************************");
+ui_print("One UI version: 9.0");
+ui_print("Source: samsung/a24nsxx/a24:17/CP2A.260605.016/A245FXXSEGZK2:user/release-keys");
+ui_print("Target: samsung:a24/a15/a16")
+ui_print("****************************************");
+
+# Update dynamic partition metadata
+
+assert(update_dynamic_partitions(package_extract_file("dynamic_partitions_op_list")));
+
+# Patch partition system
+
+ui_print("Patching system image unconditionally...");
+show_progress(0.650000, 0);
+block_image_update(map_partition("system"), package_extract_file("system.transfer.list"), "system.new.dat.br", "system.patch.dat") ||
+  abort("E1001: Failed to flash system image.");
+
+# Patch partition product
+  
+ui_print("Patching product image unconditionally...");
+show_progress(0.100000, 0);
+block_image_update(map_partition("product"), package_extract_file("product.transfer.list"), "product.new.dat.br", "product.patch.dat") ||
+  abort("E1002: Failed to flash product image.");
+
+# Patch partition system_ext
+  
+ui_print("Patching system_ext image unconditionally...");
+show_progress(0.080000, 0);
+block_image_update(map_partition("system_ext"), package_extract_file("system_ext.transfer.list"), "system_ext.new.dat.br", "system_ext.patch.dat") ||
+  abort("E1003: Failed to flash system_ext image.");
+  
+# --- End patching dynamic partitions ---
+
+ui_print("Installing boot image...");
+show_progress(0.060000, 3);
+package_extract_file("boot.img", "/dev/block/by-name/boot");
+
+ui_print("Flashing Custom CSC");
+show_progress(0.060000, 5);
+package_extract_file("optics.img", "/dev/block/by-name/optics");
+
+ui_print("Flashing bootlogo");
+show_progress(0.030000, 1);
+package_extract_file("up_param.img", "/dev/block/by-name/up_param");
+
+# --- Start patching firmware partitions ---
+
+ui_print("Full Patching vbmeta.img img...");
+show_progress(0.020000, 1);
+package_extract_file("vbmeta.img", "/dev/block/by-name/vbmeta");
+
+# --- End patching firmware partitions ---
+set_progress(1.000000);
+ui_print("****************************************");
+ui_print(" ");
