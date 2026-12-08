@@ -4,6 +4,20 @@ ui_print("Checking device...");
  getprop("ro.product.device") == "a16" ||
  getprop("ro.product.device") == "m2s" ||
   abort("E3001: This package is only for Galaxy A24, Galaxy A15 or Galaxy A16."));
+ui_print("****************************************");
+ui_print(" ");
+ui_print("                _..---.._     _       ");
+ui_print("            .-'\"         \"-.-' \\      ");
+ui_print("          .'                    )     ");
+ui_print("        .'                     /      ");
+ui_print("       /                      /       ");
+ui_print("      ;                      ;        ");
+ui_print("      |                     /         ");
+ui_print("       \\                   /          ");
+ui_print("        \\                .'           ");
+ui_print("       _.'-._         _.'             ");
+ui_print("      (      \"--...--\"                ");
+ui_print("       '-.                            ");
 ui_print(" ");
 ui_print("****************************************");
 ui_print("LemonUI Miracle v3.1 for Galaxy A24, Galaxy A15 and Galaxy A16");
