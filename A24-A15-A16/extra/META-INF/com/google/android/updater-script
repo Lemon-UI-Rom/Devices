@@ -25,7 +25,9 @@ ui_print("Ported by LofiA15 @Telegram");
 ui_print("****************************************");
 ui_print("One UI version: 9.0");
 ui_print("Source: samsung/a24nsxx/a24:17/CP2A.260605.016/A245FXXSEGZK2:user/release-keys");
-ui_print("Target: samsung:a24/a15/a16")
+ui_print("Targets:");
+ui_print("samsung/a24nsxx/a24:15/AP3A.240905.015.A2/A245FXXS9DYG1:user/release-keys");
+ui_print("samsung/a15nsxx/a15:15/AP3A.240905.015.A2/A155FXXS7CYG3:user/release-keys");
 ui_print("****************************************");
 
 # Update dynamic partition metadata
