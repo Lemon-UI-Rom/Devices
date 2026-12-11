@@ -6,18 +6,16 @@ ui_print("Checking device...");
   abort("E3001: This package is only for Galaxy A24, Galaxy A15 or Galaxy A16."));
 ui_print("****************************************");
 ui_print(" ");
-ui_print("                _..---.._     _       ");
-ui_print("            .-'\"         \"-.-' \\      ");
-ui_print("          .'                    )     ");
-ui_print("        .'                     /      ");
-ui_print("       /                      /       ");
-ui_print("      ;                      ;        ");
-ui_print("      |                     /         ");
-ui_print("       \\                   /          ");
-ui_print("        \\                .'           ");
-ui_print("       _.'-._         _.'             ");
-ui_print("      (      \"--...--\"                ");
-ui_print("       '-.                            ");
+ui_print("             _..------.._             ");
+ui_print("         .-'\"            \"'-.         ");
+ui_print("       .'                    '._      ");
+ui_print("      /                        .*)    ");
+ui_print("     ;                         /      ");
+ui_print("     |                        ;       ");
+ui_print("     ;                       /        ");
+ui_print("     \\                     .'         ");
+ui_print("      (*.              _.-'           ");
+ui_print("        '\"--.......--\"'               ");
 ui_print(" ");
 ui_print("****************************************");
 ui_print("LemonUI Miracle v3.1 for Galaxy A24, Galaxy A15 and Galaxy A16");
@@ -37,42 +35,42 @@ assert(update_dynamic_partitions(package_extract_file("dynamic_partitions_op_lis
 # Patch partition system
 
 ui_print("Patching system image unconditionally...");
-show_progress(0.650000, 0);
+show_progress(0.750000, 0);
 block_image_update(map_partition("system"), package_extract_file("system.transfer.list"), "system.new.dat.br", "system.patch.dat") ||
   abort("E1001: Failed to flash system image.");
 
 # Patch partition product
   
 ui_print("Patching product image unconditionally...");
-show_progress(0.100000, 0);
+show_progress(0.180000, 0);
 block_image_update(map_partition("product"), package_extract_file("product.transfer.list"), "product.new.dat.br", "product.patch.dat") ||
   abort("E1002: Failed to flash product image.");
 
 # Patch partition system_ext
   
 ui_print("Patching system_ext image unconditionally...");
-show_progress(0.080000, 0);
+show_progress(0.050000, 0);
 block_image_update(map_partition("system_ext"), package_extract_file("system_ext.transfer.list"), "system_ext.new.dat.br", "system_ext.patch.dat") ||
   abort("E1003: Failed to flash system_ext image.");
   
 # --- End patching dynamic partitions ---
 
 ui_print("Installing boot image...");
-show_progress(0.060000, 3);
+show_progress(0.010000, 2);
 package_extract_file("boot.img", "/dev/block/by-name/boot");
 
-ui_print("Flashing Custom CSC");
-show_progress(0.060000, 5);
+ui_print("Flashing custom optics...");
+show_progress(0.005000, 1);
 package_extract_file("optics.img", "/dev/block/by-name/optics");
 
-ui_print("Flashing bootlogo");
-show_progress(0.030000, 1);
+ui_print("Flashing custom up_param...");
+show_progress(0.003000, 1);
 package_extract_file("up_param.img", "/dev/block/by-name/up_param");
 
 # --- Start patching firmware partitions ---
 
 ui_print("Full Patching vbmeta.img img...");
-show_progress(0.020000, 1);
+show_progress(0.002000, 1);
 package_extract_file("vbmeta.img", "/dev/block/by-name/vbmeta");
 
 # --- End patching firmware partitions ---
