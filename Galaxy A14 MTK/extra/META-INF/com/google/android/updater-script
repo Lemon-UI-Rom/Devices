@@ -1,0 +1,70 @@
+ui_print("Checking device...");
+(getprop("ro.product.device") == "a14m" ||
+ getprop("ro.product.device") == "a14xm" ||
+ getprop("ro.product.device") == "m2s" ||
+  abort("E3001: This package is only for Galaxy A14, Galaxy A14 5G mediatek variant."));
+ui_print("****************************************");
+ui_print(" ");
+ui_print("             _..------.._             ");
+ui_print("         .-'\"            \"'-.         ");
+ui_print("       .'                    '._      ");
+ui_print("      /                        .*)    ");
+ui_print("     ;                         /      ");
+ui_print("     |                        ;       ");
+ui_print("     ;                       /        ");
+ui_print("     \\                     .'         ");
+ui_print("      (*.              _.-'           ");
+ui_print("        '\"--.......--\"'               ");
+ui_print(" ");
+ui_print("****************************************");
+ui_print("LemonUI Miracle v3.1 for Galaxy A14, Galaxy A14 5G mediatek variant");
+ui_print("Ported by LofiA15 @Telegram");
+ui_print("****************************************");
+ui_print("One UI version: 9.0");
+ui_print("Source: a07x");
+ui_print("Targets:");
+ui_print("a14m");
+ui_print("a14xm");
+ui_print("****************************************");
+
+# Update dynamic partition metadata
+
+assert(update_dynamic_partitions(package_extract_file("dynamic_partitions_op_list")));
+
+# Patch partition system
+
+ui_print("Patching system image unconditionally...");
+show_progress(0.750000, 0);
+block_image_update(map_partition("system"), package_extract_file("system.transfer.list"), "system.new.dat.br", "system.patch.dat") ||
+  abort("E1001: Failed to flash system image.");
+
+# Patch partition product
+  
+ui_print("Patching product image unconditionally...");
+show_progress(0.183000, 0);
+block_image_update(map_partition("product"), package_extract_file("product.transfer.list"), "product.new.dat.br", "product.patch.dat") ||
+  abort("E1002: Failed to flash product image.");
+
+# Patch partition system_ext
+  
+ui_print("Patching system_ext image unconditionally...");
+show_progress(0.060000, 0);
+block_image_update(map_partition("system_ext"), package_extract_file("system_ext.transfer.list"), "system_ext.new.dat.br", "system_ext.patch.dat") ||
+  abort("E1003: Failed to flash system_ext image.");
+  
+# --- End patching dynamic partitions ---
+
+ui_print("Flashing custom optics...");
+show_progress(0.005000, 1);
+package_extract_file("optics.img", "/dev/block/by-name/optics");
+
+# --- Start patching firmware partitions ---
+
+ui_print("Full Patching vbmeta.img img...");
+show_progress(0.002000, 1);
+package_extract_file("vbmeta.img", "/dev/block/by-name/vbmeta");
+
+# --- End patching firmware partitions ---
+set_progress(1.000000);
+ui_print("****************************************");
+ui_print(" ");
