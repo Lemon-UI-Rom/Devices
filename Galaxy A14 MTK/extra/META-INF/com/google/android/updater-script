@@ -23,8 +23,8 @@ ui_print("****************************************");
 ui_print("One UI version: 9.0");
 ui_print("Source: a07x");
 ui_print("Targets:");
-ui_print("a14m");
 ui_print("a14xm");
+ui_print("a14m");
 ui_print("****************************************");
 
 # Update dynamic partition metadata
